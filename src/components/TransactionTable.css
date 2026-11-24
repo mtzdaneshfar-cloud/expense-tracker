@@ -1,0 +1,103 @@
+.transaction-section {
+  margin-top: 2rem;
+  overflow-x: auto;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: 0 2px 12px rgb(0 0 0 / 6%);
+}
+
+.transaction-section h2 {
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.transaction-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: right;
+  direction: rtl;
+}
+
+.transaction-table th,
+.transaction-table td {
+  padding: 0.75rem 1rem;
+}
+
+.transaction-table th {
+  font-weight: 700;
+  border-bottom: 2px solid rgb(0 0 0 / 20%);
+}
+
+.transaction-table tbody tr:hover {
+  background-color: #f9fafb;
+}
+
+.transaction-amount--income {
+  color: #16a085;
+}
+
+.transaction-amount--expense {
+  color: #d66b6b;
+}
+
+.transaction-amount {
+  direction: ltr;
+  text-align: right;
+}
+
+.transaction-mobile-list {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .transaction-table {
+    display: none;
+  }
+
+  .transaction-mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    direction: rtl;
+  }
+
+  .transaction-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+
+  .transaction-card__info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: right;
+  }
+
+  .transaction-card__title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #8c939d;
+  }
+
+  .transaction-card__date {
+    font-size: 0.8rem;
+    color: #8c939d;
+  }
+
+  .transaction-card__amount-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    direction: ltr;
+  }
+
+  .transaction-card__currency {
+    font-size: 0.8rem;
+    color: #6b7280;
+  }
+}
