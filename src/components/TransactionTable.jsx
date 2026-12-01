@@ -1,7 +1,6 @@
-import mockTransactions from '../data/mockTransactions.js'
 import './TransactionTable.css'
 
-function TransactionTable() {
+function TransactionTable({ transactions }) {
   return (
     <section className="transaction-section">
       <h2 className="transaction-heading">تراکنش‌ها</h2>
@@ -17,7 +16,7 @@ function TransactionTable() {
         </thead>
 
         <tbody>
-          {mockTransactions.map((transaction) => (
+          {transactions.map((transaction) => (
             <tr key={transaction.id}>
               <td>{transaction.date}</td>
 
@@ -40,7 +39,7 @@ function TransactionTable() {
       </table>
 
       <div className="transaction-mobile-list">
-        {mockTransactions.map((transaction) => (
+        {transactions.map((transaction) => (
           <div key={transaction.id} className="transaction-card">
             <div className="transaction-card__info">
               <span className="transaction-card__date">{transaction.date}</span>

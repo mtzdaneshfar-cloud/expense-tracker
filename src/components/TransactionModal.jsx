@@ -1,6 +1,32 @@
+import { useState } from 'react'
 import './TransactionModal.css'
 
-function TransactionModal({ onClose }) {
+function TransactionModal({ onClose, onAddTransaction }) {
+  const [type, setType] = useState('expense')
+  const [title, setTitle] = useState('')
+  const [amount, setAmount] = useState('')
+  const [date, setDate] = useState('')
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+
+    // اعتبارسنجی ساده برای جلوگیری از ثبت فرم خالی
+    if (!title.trim() || !amount || !date.trim()) {
+      return
+    }
+
+    const newTransaction = {
+      id: Date.now(),
+      title: title.trim(),
+      category: type === 'income' ? 'درآمد' : 'هزینه',
+      amount: Number(amount),
+      date: date.trim(),
+      type: type,
+    }
+
+    onAddTransaction(newTransaction)
+  }
+
   return (
     <div className="modal-overlay" onClick={onClose}>
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
@@ -16,7 +42,7 @@ function TransactionModal({ onClose }) {
           </button>
         </div>
 
-        <form className="modal-form">
+        <form className="modal-form" onSubmit={handleSubmit}>
           {/* نوع تراکنش: هزینه یا درآمد */}
           <div className="form-group">
             <label className="form-label">نوع تراکنش</label>
@@ -26,7 +52,8 @@ function TransactionModal({ onClose }) {
                   type="radio"
                   name="transactionType"
                   value="expense"
-                  defaultChecked
+                  checked={type === 'expense'}
+                  onChange={(e) => setType(e.target.value)}
                 />
                 <span>هزینه</span>
               </label>
@@ -35,6 +62,8 @@ function TransactionModal({ onClose }) {
                   type="radio"
                   name="transactionType"
                   value="income"
+                  checked={type === 'income'}
+                  onChange={(e) => setType(e.target.value)}
                 />
                 <span>درآمد</span>
               </label>
@@ -51,6 +80,9 @@ function TransactionModal({ onClose }) {
               type="text"
               className="form-input"
               placeholder="مثلاً: خرید سوپرمارکت"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              required
             />
           </div>
 
@@ -64,6 +96,10 @@ function TransactionModal({ onClose }) {
               type="number"
               className="form-input"
               placeholder="مثلاً: ۵۰۰۰۰۰"
+              value={amount}
+              onChange={(e) => setAmount(e.target.value)}
+              min="1"
+              required
             />
           </div>
 
@@ -77,6 +113,9 @@ function TransactionModal({ onClose }) {
               type="text"
               className="form-input"
               placeholder="مثلاً: ۱۴۰۴/۰۷/۰۱"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              required
             />
           </div>
 
