@@ -23,7 +23,38 @@
 }
 
 .app-header {
-  display: flex;
-  align-items: center;
+display: flex;
   justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-add-transaction {
+  
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #1976d2;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+.btn-add-transaction:hover {
+  background-color: #1565c0;
+}
+
+.btn-add-transaction:active {
+  transform: scale(0.98);
+}
+
+.btn-add-transaction__icon {
+  font-size: 18px;
+  line-height: 1;
 }
