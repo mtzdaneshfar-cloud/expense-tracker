@@ -1,13 +1,24 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import TransactionTable from './components/TransactionTable.jsx'
 import TransactionModal from './components/TransactionModal.jsx'
 import mockTransactions from './data/mockTransactions.js'
 import './App.css'
 
 function App() {
-  const [transactions, setTransactions] = useState(mockTransactions)
-  const [isModalOpen, setIsModalOpen] = useState(false)
+  const [transactions, setTransactions] = useState(() => {
+    const savedText = localStorage.getItem('transactions')
 
+    if (savedText === null) {
+      return mockTransactions
+    }
+
+    return JSON.parse(savedText)
+  })
+  const [isModalOpen, setIsModalOpen] = useState(false)
+  useEffect(() => {
+    const savedText = JSON.stringify(transactions)
+    localStorage.setItem('transactions', savedText)
+  }, [transactions])
   const handleAddTransaction = (newTransaction) => {
     setTransactions((prevTransactions) => [newTransaction, ...prevTransactions])
     setIsModalOpen(false)
