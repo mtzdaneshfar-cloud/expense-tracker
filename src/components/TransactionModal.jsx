@@ -10,7 +10,6 @@ function TransactionModal({ onClose, onAddTransaction }) {
   const handleSubmit = (e) => {
     e.preventDefault()
 
-    // اعتبارسنجی ساده برای جلوگیری از ثبت فرم خالی
     if (!title.trim() || !amount || !date.trim()) {
       return
     }
