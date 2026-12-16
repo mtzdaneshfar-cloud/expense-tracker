@@ -49,6 +49,7 @@ function TransactionTable({ transactions }) {
             </div>
 
             <div className="transaction-card__amount-wrapper">
+              <span className="transaction-card__currency">تومان</span>
               <span
                 className={`transaction-amount ${
                   transaction.type === 'income'
@@ -56,11 +57,12 @@ function TransactionTable({ transactions }) {
                     : 'transaction-amount--expense'
                 }`}
               >
+                
                 {transaction.type === 'income'
                   ? `+${transaction.amount.toLocaleString('fa-IR')}`
                   : `−${transaction.amount.toLocaleString('fa-IR')}`}
               </span>
-              <span className="transaction-card__currency">تومان</span>
+              
             </div>
           </div>
         ))}
