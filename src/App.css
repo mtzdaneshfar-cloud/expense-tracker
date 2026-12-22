@@ -23,18 +23,17 @@
 }
 
 .app-header {
-display: flex;
+  display: flex;
   justify-content: flex-start;
   align-items: center;
   margin-bottom: 20px;
 }
 
 .btn-add-transaction {
-  
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 12px;
   background-color: #1976d2;
   color: #ffffff;
   border: none;
@@ -44,7 +43,9 @@ display: flex;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
 }
 .btn-add-transaction:hover {
   background-color: #1565c0;
@@ -57,4 +58,91 @@ display: flex;
 .btn-add-transaction__icon {
   font-size: 18px;
   line-height: 1;
+}
+
+.dashboard-card {
+  background-color: white;
+  margin: 24px auto;
+  width: calc(100% - 32px);
+  max-width: 820px;
+  box-sizing: border-box;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.dashboard-card h1 {
+  margin: 0;
+}
+
+.not-found-page {
+  display: grid;
+  justify-items: center;
+  padding: clamp(48px, 12vh, 200px) 16px 24px;
+}
+
+.not-found-card {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 440px;
+  padding: 32px 24px;
+  border-radius: 16px;
+  background-color: #fff;
+  text-align: center;
+}
+
+.not-found-card h1 {
+  margin: 0;
+  font-size: 1rem;
+}
+.transaction-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.transaction-toolbar .transaction-heading {
+  margin: 0;
+}
+
+.add-transaction-icon {
+  position: relative;
+  flex: none;
+  width: 16px;
+  height: 16px;
+  box-sizing: border-box;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+}
+
+.add-transaction-icon::before,
+.add-transaction-icon::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: currentColor;
+}
+
+.add-transaction-icon::before {
+  width: 8px;
+  height: 1px;
+}
+
+.add-transaction-icon::after {
+  width: 1px;
+  height: 8px;
+}
+@media (max-width: 600px) {
+  .app-container {
+    padding: 16px;
+    background-color: #d9dce0;
+  }
+
+  .app-page {
+    padding: 0;
+    background-color: transparent;
+  }
 }

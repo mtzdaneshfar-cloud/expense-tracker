@@ -1,0 +1,42 @@
+.site-header {
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+}
+
+.site-nav {
+  display: flex;
+  padding-inline: 16px;
+}
+
+.site-nav a {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  color: #222;
+  text-decoration: none;
+}
+
+.site-nav a[aria-current='page'] {
+  background-color: #163be7;
+  color: #fff;
+}
+
+.site-brand {
+  padding-inline: 16px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.site-brand img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+@media (max-width: 600px) {
+  .site-nav {
+    margin-inline-start: auto;
+  }
+}

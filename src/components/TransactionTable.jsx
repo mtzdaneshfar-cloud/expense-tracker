@@ -1,9 +1,20 @@
 import './TransactionTable.css'
 
-function TransactionTable({ transactions }) {
+function TransactionTable({ transactions, onAddClick }) {
   return (
     <section className="transaction-section">
-      <h2 className="transaction-heading">تراکنش‌ها</h2>
+      <div className="transaction-toolbar" dir="rtl">
+        <h2 className="transaction-heading">تراکنش‌ها</h2>
+
+        <button
+          type="button"
+          className="btn-add-transaction"
+          onClick={onAddClick}
+        >
+          <span className="add-transaction-icon" aria-hidden="true"/>
+          افزودن تراکنش
+        </button>
+      </div>
 
       <table className="transaction-table">
         <thead>
@@ -57,12 +68,10 @@ function TransactionTable({ transactions }) {
                     : 'transaction-amount--expense'
                 }`}
               >
-                
                 {transaction.type === 'income'
                   ? `+${transaction.amount.toLocaleString('fa-IR')}`
                   : `−${transaction.amount.toLocaleString('fa-IR')}`}
               </span>
-              
             </div>
           </div>
         ))}
